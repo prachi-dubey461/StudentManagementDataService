@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:5000
+
+### Get all students (cached)
+GET {{baseUrl}}/api/students
+
+### Get students using disconnected DataSet
+GET {{baseUrl}}/api/students/disconnected
+
+### Get student by ID
+GET {{baseUrl}}/api/students/1
+
+### Add student
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "name": "Meera",
+  "course": "BSc IT",
+  "age": 20
+}
+
+### Update student
+PUT {{baseUrl}}/api/students/1
+Content-Type: application/json
+
+{
+  "name": "Aarav Sharma",
+  "course": "BSc IT",
+  "age": 21
+}
+
+### Assign course (transaction)
+POST {{baseUrl}}/api/students/1/assign-course
+Content-Type: application/json
+
+{
+  "course": "MSc IT"
+}
+
+### Delete student
+DELETE {{baseUrl}}/api/students/1
